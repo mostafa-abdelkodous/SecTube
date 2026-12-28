@@ -6,6 +6,10 @@ A personal desktop app for Windows and Linux, in the style of HackerTube, that s
 - **Articles and reports** from the sites, blogs and Medium writers/tags you add.
 
 No login, no Google account, no API key. Everything is stored on your computer.
+<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/76073e07-382f-43d0-8e8c-0e3df86d4c7c" />
+
+<img width="1920" height="1038" alt="image" src="https://github.com/user-attachments/assets/c2d72e06-b5b2-46a7-9381-be46a13c7f24" />
+
 
 ## Features
 
