@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src 'none'"
+    />
+    <title>SecTube</title>
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/400.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/500.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/600.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" id="menuBtn" title="Collapse sidebar" aria-label="Collapse sidebar"></button>
+        <a class="brand" href="#" data-nav="home" aria-label="SecTube home">
+          <span class="brand-a">Sec</span><span class="brand-b">Tube</span>
+        </a>
+      </div>
+      <form class="search" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Search YouTube" autocomplete="off" spellcheck="false" aria-controls="searchPop" aria-expanded="false" />
+        <div class="search-pop" id="searchPop" hidden></div>
+        <button type="submit" class="search-btn" aria-label="Search"></button>
+      </form>
+      <div class="topbar-right">
+        <span class="status" id="status" aria-live="polite"></span>
+        <button class="icon-btn" id="refreshBtn" title="Check for new videos and articles" aria-label="Refresh"></button>
+        <button class="icon-btn" id="themeBtn" title="Switch theme" aria-label="Switch theme"></button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <nav class="nav" id="nav"></nav>
+      <div class="side-section">
+        <div class="side-head">
+          <span>Categories</span>
+          <button class="mini-btn" data-action="new-category" title="Create a category" aria-label="Create a category"></button>
+        </div>
+        <ul class="side-list" id="categoryList"></ul>
+      </div>
+      <div class="side-section" id="channelSection">
+        <div class="side-head">
+          <span id="channelHead">Channels</span>
+          <button class="mini-btn" data-nav="sources" title="Add channels" aria-label="Add channels"></button>
+        </div>
+        <ul class="side-list" id="channelList"></ul>
+      </div>
+      <div class="side-section" id="feedSection">
+        <div class="side-head">
+          <span id="feedHead">Article sources</span>
+          <button class="mini-btn" data-nav="sources" title="Add article sources" aria-label="Add article sources"></button>
+        </div>
+        <ul class="side-list" id="feedList"></ul>
+      </div>
+    </aside>
+
+    <main class="main" id="main" tabindex="-1"></main>
+
+    <div class="player" id="player" hidden>
+      <div class="player-backdrop" data-close></div>
+      <div class="player-panel" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+        <div class="player-frame" id="playerFrame"></div>
+        <div class="player-info">
+          <div class="player-head">
+            <div>
+              <h2 id="playerTitle"></h2>
+              <p class="player-sub" id="playerSub"></p>
+            </div>
+            <button class="icon-btn" data-close title="Close (Esc)" aria-label="Close player"></button>
+          </div>
+          <div class="player-actions" id="playerActions"></div>
+          <div class="player-desc" id="playerDesc"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
